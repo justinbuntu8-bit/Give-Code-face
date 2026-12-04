@@ -22,7 +22,7 @@ button:hover{filter:brightness(1.1)}
 button:active{transform:scale(.99)}
 #error{color:var(--err);margin:12px 0 0;min-height:1.5em}
 #out{margin-top:18px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);font-size:1.05rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 4px;border-bottom:1px solid var(--line);font-size:1.05rem}
 .tag{font-weight:600;padding:4px 14px;border-radius:999px;font-size:.95rem}
 .Pass{background:var(--pass-bg);color:var(--pass)}
 .Fail{background:var(--fail-bg);color:var(--fail)}
@@ -33,17 +33,20 @@ button:active{transform:scale(.99)}
 <body>
 <main>
   <h1>Grade Checker</h1>
-  <p class="sub">Enter scores for three courses (0 to 100).</p>
+  <p class="sub">Enter your scores for the three courses (0 to 100).</p>
   <div class="card">
-    <div class="field"><label for="s1">Score for course 1</label><input id="s1" type="number" inputmode="decimal" step="any"></div>
-    <div class="field"><label for="s2">Score for course 2</label><input id="s2" type="number" inputmode="decimal" step="any"></div>
-    <div class="field"><label for="s3">Score for course 3</label><input id="s3" type="number" inputmode="decimal" step="any"></div>
+    <div class="field"><label for="s1">Precalculus 1</label><input id="s1" type="number" inputmode="decimal" step="any"></div>
+    <div class="field"><label for="s2">Written and Oral Communication (WOC)</label><input id="s2" type="number" inputmode="decimal" step="any"></div>
+    <div class="field"><label for="s3">Intro to Computing</label><input id="s3" type="number" inputmode="decimal" step="any"></div>
     <button id="go" type="button">Check grades</button>
     <p id="error" role="alert"></p>
     <div id="out" aria-live="polite"></div>
   </div>
 </main>
 <script>
+// Course names shown in the results
+var names = ["Precalculus 1", "Written and Oral Communication (WOC)", "Intro to Computing"];
+
 // Find the letter grade (same bands as main.py)
 function gradeFor(score) {
   if (score >= 85) return "A+";
@@ -97,7 +100,7 @@ document.getElementById("go").addEventListener("click", function () {
     var grade = gradeFor(scores[i]);
     var result = resultFor(scores[i]);
     results.push(result);
-    html += '<div class="row"><span>Course ' + (i + 1) + ": " + grade + '</span><span class="tag ' + result + '">' + result + "</span></div>";
+    html += '<div class="row"><span><strong>' + names[i] + '</strong><br>Score: ' + scores[i] + " | Grade: " + grade + '</span><span class="tag ' + result + '">' + result + "</span></div>";
   }
 
   // Average of the three scores
