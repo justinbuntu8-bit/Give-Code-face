@@ -1,0 +1,10 @@
+Your AI_USE.md must list the platform you used, every prompt you sent in order, and one line
+on what each prompt changed.
+
+THE platform I used is Claude ai ,
+First prompt was Here is my Python program. Build a simple, mobile-friendly web page that does exactly the same thing. Keep every rule, number and condition from my code the same.
+Second prompt was this Don't add new features and this can you change the color let the background be white and also it is supposed to be a nice interface
+
+The first prompt gave me the app with interface that I can use to enter the score so that I can check my grade and also I had to ask again to change the colors so that it can give me a very nice interface.
+the second prompt changed the color and interface of the app which gave me the white interface which is different from the first one which was dark
+ 
