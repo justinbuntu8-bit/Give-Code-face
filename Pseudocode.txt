@@ -1,0 +1,35 @@
+
+START
+
+  INPUT score1, score2, score3 (convert to numbers)
+
+  IF score1 < 0 OR score1 > 100
+     OR score2 < 0 OR score2 > 100
+     OR score3 < 0 OR score3 > 100:
+      PRINT "Invalid score. Please use numbers from 0 to 100."
+  ELSE:
+      FOR EACH course (1, 2, 3):
+          IF score >= 85: grade = "A+"
+          ELSE IF score >= 80: grade = "A"
+          ELSE IF score >= 75: grade = "B+"
+          ELSE IF score >= 70: grade = "B"
+          ELSE IF score >= 65: grade = "C+"
+          ELSE IF score >= 60: grade = "C"
+          ELSE IF score >= 55: grade = "D+"
+          ELSE IF score >= 50: grade = "D"
+          ELSE: grade = "F"
+
+          IF score >= 50: result = "Pass"
+          ELSE: result = "Fail"
+
+          PRINT course number, grade, result
+
+      average = (score1 + score2 + score3) / 3
+      PRINT average (rounded to 2 decimal places)
+
+      IF average >= 50 AND no course failed:
+          PRINT "Overall: PASS"
+      ELSE:
+          PRINT "Overall: FAIL"
+
+END
