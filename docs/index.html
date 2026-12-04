@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grade Checker</title>
+<style>
+:root{--bg:#ffffff;--card:#ffffff;--text:#1d2a24;--muted:#5d6b64;--line:#d9ded8;--accent:#1f6b4f;--accent-text:#fff;--pass-bg:#dff1e7;--pass:#14573c;--fail-bg:#fbe3e0;--fail:#8f2a20;--err:#8f2a20;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding:20px 16px 40px}
+main{max-width:440px;margin:0 auto}
+h1{font-size:1.9rem;margin:16px 0 6px;font-weight:700;color:var(--accent);letter-spacing:-0.01em}
+.sub{color:var(--muted);margin:0 0 22px;font-size:1.02rem}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:16px;padding:24px 22px;box-shadow:0 10px 32px rgba(31,107,79,.12)}
+label{display:block;font-weight:500;margin:0 0 6px}
+.field{margin-bottom:14px}
+input{width:100%;font:inherit;font-size:1.05rem;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#f6faf8;color:var(--text);transition:border-color .15s,box-shadow .15s}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,107,79,.15);outline:none}
+button{width:100%;font:inherit;font-size:1.05rem;font-weight:600;padding:14px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-text);cursor:pointer;margin-top:4px;transition:filter .15s,transform .1s}
+button:hover{filter:brightness(1.1)}
+button:active{transform:scale(.99)}
+#error{color:var(--err);margin:12px 0 0;min-height:1.5em}
+#out{margin-top:18px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);font-size:1.05rem}
+.tag{font-weight:600;padding:4px 14px;border-radius:999px;font-size:.95rem}
+.Pass{background:var(--pass-bg);color:var(--pass)}
+.Fail{background:var(--fail-bg);color:var(--fail)}
+.avg{padding:16px 4px 6px;font-size:1.1rem;font-weight:500}
+.verdict{margin-top:12px;text-align:center;font-size:1.4rem;font-weight:700;padding:16px;border-radius:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Grade Checker</h1>
+  <p class="sub">Enter scores for three courses (0 to 100).</p>
+  <div class="card">
+    <div class="field"><label for="s1">Score for course 1</label><input id="s1" type="number" inputmode="decimal" step="any"></div>
+    <div class="field"><label for="s2">Score for course 2</label><input id="s2" type="number" inputmode="decimal" step="any"></div>
+    <div class="field"><label for="s3">Score for course 3</label><input id="s3" type="number" inputmode="decimal" step="any"></div>
+    <button id="go" type="button">Check grades</button>
+    <p id="error" role="alert"></p>
+    <div id="out" aria-live="polite"></div>
+  </div>
+</main>
+<script>
+// Find the letter grade (same bands as main.py)
+function gradeFor(score) {
+  if (score >= 85) return "A+";
+  else if (score >= 80) return "A";
+  else if (score >= 75) return "B+";
+  else if (score >= 70) return "B";
+  else if (score >= 65) return "C+";
+  else if (score >= 60) return "C";
+  else if (score >= 55) return "D+";
+  else if (score >= 50) return "D";
+  else return "F";
+}
+
+// Pass or fail (pass mark is 50)
+function resultFor(score) {
+  if (score >= 50) return "Pass";
+  else return "Fail";
+}
+
+// Show a number like Python does (80 -> 80.0, 64.666 -> 64.67)
+function show(n) {
+  var r = Math.round(n * 100) / 100;
+  return Number.isInteger(r) ? r.toFixed(1) : String(r);
+}
+
+document.getElementById("go").addEventListener("click", function () {
+  var err = document.getElementById("error");
+  var out = document.getElementById("out");
+  err.textContent = "";
+  out.innerHTML = "";
+
+  var raw = [document.getElementById("s1").value, document.getElementById("s2").value, document.getElementById("s3").value];
+  var scores = raw.map(function (v) { return v.trim() === "" ? NaN : Number(v); });
+
+  // Input check: all three must be numbers
+  if (scores.some(function (s) { return isNaN(s); })) {
+    err.textContent = "Please enter all three scores as numbers.";
+    return;
+  }
+
+  // Input check: every score must be from 0 to 100
+  var s1 = scores[0], s2 = scores[1], s3 = scores[2];
+  if (s1 < 0 || s1 > 100 || s2 < 0 || s2 > 100 || s3 < 0 || s3 > 100) {
+    err.textContent = "Invalid score. Please use numbers from 0 to 100.";
+    return;
+  }
+
+  var html = "";
+  var results = [];
+  for (var i = 0; i < 3; i++) {
+    var grade = gradeFor(scores[i]);
+    var result = resultFor(scores[i]);
+    results.push(result);
+    html += '<div class="row"><span>Course ' + (i + 1) + ": " + grade + '</span><span class="tag ' + result + '">' + result + "</span></div>";
+  }
+
+  // Average of the three scores
+  var average = (s1 + s2 + s3) / 3;
+  html += '<div class="avg">Average: ' + show(average) + "</div>";
+
+  // Overall verdict: average 50 or more AND no course failed
+  var pass = average >= 50 && results[0] === "Pass" && results[1] === "Pass" && results[2] === "Pass";
+  var verdict = pass ? "PASS" : "FAIL";
+  html += '<div class="verdict ' + (pass ? "Pass" : "Fail") + '">Overall: ' + verdict + "</div>";
+
+  out.innerHTML = html;
+});
+</script>
+</body>
+</html>
