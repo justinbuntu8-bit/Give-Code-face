@@ -15,7 +15,7 @@ The program takes scores for three courses. It prints each letter grade and pass
 
 ## Live app
 
-https://claude.ai/artifact/EYUEuJzSTvnRnYgVewCkVd
+https://justinbuntu8-bit.github.io/Give-Code-face/
 
 ## Test table
 
