@@ -1,8 +1,3 @@
-
-
-
-
-
 #grade checker
 Score1=float(input("Enter Score for course1: "))
 Score2=float(input("Enter Score for course2: "))
@@ -33,7 +28,6 @@ else:
   else:
     result1="Fail"
   print("course1: ",grade1,":",result1,)
-
 
   # course2 Find letter grade
   if Score2>=85:
